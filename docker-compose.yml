@@ -9,8 +9,9 @@ services:
     volumes:
       - ./.data/postgres:/var/lib/postgresql/data
       - ./init-scripts/postgres:/docker-entrypoint-initdb.d
-    ports:
-      - "${DEGOV_DB_PORT:-7453}:5432"
+    # Not published on the host: web and indexer connect over the internal
+    # network (postgres:5432). Admin access:
+    #   docker compose exec postgres psql -U postgres
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
