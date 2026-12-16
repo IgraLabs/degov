@@ -28,6 +28,8 @@ For server deployment with degov + nginx proxy (including Let's Encrypt), see [a
 - Update playbook for `degov.yml` changes (no image rebuild)
 - [Initial certificate acquisition](docs/INITIAL_CERT_ACQUISITION.md) instructions
 
+Postgres is not published on the host; the web and indexer containers reach it over the internal Docker network. For admin access on the server, use `docker compose exec postgres psql -U postgres`.
+
 ## Contributing
 
 We welcome community contributions! Fork the repository and submit a pull request. For major changes, please open an issue to discuss your proposal first.
